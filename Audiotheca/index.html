@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Audiotheca · Order for sprawling audio libraries</title>
-  <meta name="description" content="Audiotheca scans, identifies, deduplicates and reorganizes large VST, sample and installer libraries. Self-hosted on Unraid, Docker, or Windows. Dry run by default.">
+  <meta name="description" content="Audiotheca scans, identifies, deduplicates and reorganizes large VST, sample and installer libraries, with a built-in DAW, DJ decks and 3D listening rooms. Self-hosted on Unraid, Docker, or Windows. Dry run by default.">
   <meta property="og:title" content="Audiotheca">
   <meta property="og:description" content="Scan, identify, deduplicate and reorganize large audio-software libraries. Self-hosted. Dry run by default.">
   <meta property="og:image" content="https://chrisjrovira.com/Audiotheca/assets/shots/ui-overview.webp">
@@ -32,6 +32,7 @@
         <a href="#features">Features</a>
         <a href="#tour">Tour</a>
         <a href="#preview">Preview</a>
+        <a href="#studio">Studio</a>
         <a href="#themes">Themes</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
@@ -49,7 +50,7 @@
       <canvas id="heroWave" class="hero-wave" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> v1.1.4 · Engine 10 · now in Unraid Community Apps</p>
+          <p class="eyebrow"><span class="dot"></span> v1.3.1 · Engine 11 · now in Unraid Community Apps</p>
           <h1>Bring order to a sprawling audio library.</h1>
           <p class="lede">Audiotheca walks your VST, sample and installer folders, works out who made what, peeks inside archives without extracting them, finds true duplicates and plans a clean vendor layout. You see every move before anything touches a disk.</p>
           <div class="cta-row">
@@ -160,7 +161,7 @@
           <article class="feature">
             <span class="feature-ico" aria-hidden="true">∿</span>
             <h3>Audition and produce</h3>
-            <p>Waveforms with LUFS, BPM and key badges in the library explorer, and a Studio that runs in the browser: a multitrack timeline with editing, mixer, effects, automation, MIDI, recording and bounces straight back into the library.</p>
+            <p>Waveforms with LUFS, BPM and key badges in the library explorer, and a <a href="#studio">Studio</a> in the browser: a multitrack DAW, two DJ decks with a club mixer, and walkable 3D rooms, with bounces straight back into the library.</p>
           </article>
           <article class="feature">
             <span class="feature-ico" aria-hidden="true">⛨</span>
@@ -277,8 +278,91 @@
       </div>
     </section>
 
+    <!-- STUDIO -->
+    <section class="section section-alt" id="studio">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Studio</p>
+          <h2>Then make something with it</h2>
+          <p class="section-lede">Studio is a workstation, a pair of DJ decks and a walkable 3D listening room, all built into Audiotheca. It runs in the browser on your NAS, in Docker and in the desktop app, works straight from your library, and keeps your projects on your own device.</p>
+        </div>
+
+        <div class="studio-rows">
+          <article class="studio-row">
+            <div class="studio-copy">
+              <p class="eyebrow">Workstation</p>
+              <h3>A multitrack DAW, no install</h3>
+              <p>Arrange audio and MIDI on a timeline, mix on channel strips and bounce the result back into your library. Arrange, Mix and Room views share one session, and layouts for tracking, editing, mixing, mastering, podcasts and live work move the panels to suit the job.</p>
+              <ul class="ticks">
+                <li>Split, trim, fade, crossfade, clip envelopes, warp markers, time stretch and pitch</li>
+                <li>Loop recording with take lanes and swipe comping</li>
+                <li>30 modeled instruments plus a synth, drum kit, sampler and granular voice</li>
+                <li>Fourteen built-in effects, sends, busses and touch, latch and write automation</li>
+                <li>Tempo and meter changes, video sync and a rebindable keyboard</li>
+                <li>WAV or FLAC mixes and stems with LUFS and true-peak reports</li>
+              </ul>
+            </div>
+            <figure class="studio-shot" data-lightbox="assets/shots/studio-workstation.webp" data-caption="The Arrange view: audio tracks, a reverb bus, a MIDI track and the instrument inspector.">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><span>localhost:4210 · Studio · Arrange</span></div>
+                <img src="assets/shots/studio-workstation.webp" alt="Studio's Arrange view with three audio tracks, a bus, a MIDI track and the MIDI track inspector" width="1440" height="900" loading="lazy">
+              </div>
+            </figure>
+          </article>
+
+          <article class="studio-row flip">
+            <div class="studio-copy">
+              <p class="eyebrow">DJ mode</p>
+              <h3>Two decks and a club mixer</h3>
+              <p>Load tracks from the library and mix them live. Each deck finds the tempo, the first beat and the key on load, so cues, loops and sync land on the grid and the Camelot key tells you which tracks will blend.</p>
+              <ul class="ticks">
+                <li>Three-band scrolling waveforms with beat grid, hot cues and loops from ¼ to 16 beats</li>
+                <li>Key lock, sync, a phase meter and speed ranges from ±8% to 2×</li>
+                <li>Trim, three-band EQ with kills, a sweepable filter and beat-timed echo per channel</li>
+                <li>Headphone cue on a second output and auto-levelled tracks on load</li>
+                <li>MIDI learn for every deck and mixer control</li>
+                <li>Record the mix and drop it on the workstation timeline</li>
+              </ul>
+            </div>
+            <figure class="studio-shot" data-lightbox="assets/shots/studio-dj.webp" data-caption="DJ mode with the club mixer surface: two decks, beat grids, hot cues and the centre mixer.">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><span>localhost:4210 · Studio · DJ mode</span></div>
+                <img src="assets/shots/studio-dj.webp" alt="DJ mode with two loaded decks, scrolling waveforms, hot cues and a centre mixer with EQ, filter and crossfader" width="1290" height="922" loading="lazy">
+              </div>
+            </figure>
+          </article>
+
+          <article class="studio-row">
+            <div class="studio-copy">
+              <p class="eyebrow">3D rooms</p>
+              <h3>Walk into your mix</h3>
+              <p>Set any track to 3D and it becomes a speaker you can place in a room. Pick a control room, live stage, outdoor festival, club, rehearsal room or broadcast theater, then walk around on desktop or step in with a WebXR headset.</p>
+              <ul class="ticks">
+                <li>Six venues with their own lighting; stage lights and video walls follow the mix</li>
+                <li>Speakers on stands with distance rings around the mix position</li>
+                <li>A themed mix station with transport, sample shelf and clip editor</li>
+                <li>Three console designs and a playable virtual instrument in the room</li>
+                <li>A 3D DJ booth that drives the same decks</li>
+              </ul>
+            </div>
+            <figure class="studio-shot" data-lightbox="assets/shots/studio-venues.webp" data-caption="The six venues: control room, live-band stage, outdoor festival, club, rehearsal room and broadcast theater.">
+              <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><span>localhost:4210 · Studio · Room</span></div>
+                <img src="assets/shots/studio-venues.webp" alt="A grid of the six 3D venues, each with speakers placed around the mix station" width="1448" height="1012" loading="lazy">
+              </div>
+            </figure>
+          </article>
+        </div>
+
+        <div class="studio-import">
+          <h3>Bring projects from other DAWs</h3>
+          <p>Open DAWproject, AAF, REAPER, Ardour, Audition, OpenTimelineIO and MIDI files in full, and OMF, Ableton Live, LMMS, Studio One and EDL in part. Pro Tools, Cubase, FL Studio and Logic projects bring their audio across. Every import ends with a report of what came across and what was left out, and Studio saves portable <code>.audiotheca</code> project files with the audio inside.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- THEMES -->
-    <section class="section section-alt" id="themes">
+    <section class="section" id="themes">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Theme studio</p>
@@ -290,7 +374,7 @@
     </section>
 
     <!-- INSTALL -->
-    <section class="section" id="install">
+    <section class="section section-alt" id="install">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Install</p>
@@ -334,7 +418,7 @@
 
           <div class="pane" data-pane="windows" hidden>
             <ol class="steps">
-              <li><b>Download</b> <code>Audiotheca-Portable-1.1.4-win64.zip</code> from the <a href="https://github.com/cephyrixzyth/Audiotheca/releases/latest" rel="noopener">latest release</a>.</li>
+              <li><b>Download</b> <code>Audiotheca-Portable-1.3.1-win64.zip</code> from the <a href="https://github.com/cephyrixzyth/Audiotheca/releases/latest" rel="noopener">latest release</a>.</li>
               <li><b>Extract</b> it anywhere and run <code>Run Audiotheca.bat</code>.</li>
               <li><b>Install 7-Zip</b> if you want archive peek on <code>.rar</code>, <code>.7z</code> and <code>.iso</code>.</li>
             </ol>
@@ -360,7 +444,7 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
     </section>
 
     <!-- SAFETY / ROLLOUT -->
-    <section class="section section-alt" id="safety">
+    <section class="section" id="safety">
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Safety first</p>
@@ -386,7 +470,7 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="wrap narrow">
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
@@ -411,6 +495,14 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
         <details>
           <summary>Why did two similar folders not group as duplicates?</summary>
           <p>Matching is deliberately strict. Audiotheca separates version upgrades from same-version copies and only groups items it can tie to the same product, so you are not asked to choose between things that are not really duplicates.</p>
+        </details>
+        <details>
+          <summary>Can Studio load my VST or AU plugins?</summary>
+          <p>Not yet. Studio runs on Web Audio so it works the same in a browser, on a NAS and in the desktop app, and browsers cannot load native plugins. It ships its own instruments and effects instead, and projects imported from other DAWs bring their audio, levels and arrangement across without the plugins.</p>
+        </details>
+        <details>
+          <summary>Does Studio work in a VR headset?</summary>
+          <p>Yes, in a browser with WebXR, such as the one on a standalone headset. Head tracking and controller thumbsticks move you around the venue, and the mix station, sample shelf and DJ booth respond to the controllers. On a regular screen you walk the room with the keyboard and drag to look around.</p>
         </details>
         <details>
           <summary>Why the name?</summary>
@@ -441,7 +533,7 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
         <a href="https://github.com/cephyrixzyth/Audiotheca/blob/main/docs/CHANGELOG.md" rel="noopener">Changelog</a>
         <a href="https://github.com/cephyrixzyth/Audiotheca/issues" rel="noopener">Issues</a>
       </nav>
-      <p class="muted small">Engine 10.0.0 · Web UI 1.1.4</p>
+      <p class="muted small">Engine 11.0.0 · Web UI 1.3.1</p>
     </div>
   </footer>
 
