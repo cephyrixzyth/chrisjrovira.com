@@ -364,8 +364,11 @@
       ["audio-preview", "Audio preview", "The library inspector while auditioning a selected WAV."],
       ["archive-diff-wizard", "Archive diff", "Diff wizard comparing archive contents to an extracted sibling folder."],
       ["dropzone-overlay", "DropZone", "The result of dropping a folder and an archive into the library."] ] },
-    { id: "studio", name: "Studio", sub: "Arrange and mix in 3D", shots: [
-      ["spatial-studio", "Spatial studio", "Arrange clips on a timeline, place speakers in a listening room, and export a stereo WAV. WebXR ready."] ] },
+    { id: "studio", name: "Studio", sub: "DAW, DJ decks and 3D rooms", shots: [
+      ["studio-workstation", "Workstation", "Arrange audio and MIDI tracks, busses and instruments on the timeline, then mix and bounce back into the library."],
+      ["studio-dj", "DJ mode", "Two decks with beat grids, key detection and hot cues, around a club mixer with EQ, kills, filter and echo."],
+      ["studio-room", "Room", "Walk a venue around your mix on desktop or in a WebXR headset, with consoles, effects and a playable instrument."],
+      ["studio-venues", "Venues", "Six venues with their own lighting: control room, live-band stage, outdoor festival, club, rehearsal room and broadcast theater."] ] },
     { id: "system", name: "System", sub: "Security and environment", shots: [
       ["security-malware", "Security", "Malware heuristics and ClamAV scan setup for the local library."],
       ["environment-themes", "Theme studio", "Theme studio and toolchain health panels."],

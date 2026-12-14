@@ -223,7 +223,7 @@ h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
 .tour-nav button:hover { color: var(--text); }
 .tour-figure { margin: 0; }
 .tour-figure .window { cursor: zoom-in; }
-.tour-figure img { transition: opacity .25s; }
+.tour-figure img { width: 100%; height: auto; transition: opacity .25s; }
 .tour-figure img.fading { opacity: .2; }
 .tour-figure figcaption { margin-top: 14px; color: var(--muted); }
 .tour-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -334,6 +334,21 @@ details p { margin: 0 0 18px; color: var(--muted); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* Studio */
+.studio-rows { display: grid; gap: 72px; }
+.studio-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+.studio-row.flip .studio-copy { order: 2; }
+.studio-copy h3 { font-size: 1.5rem; margin: 0 0 10px; }
+.studio-copy > p:not(.eyebrow) { color: var(--muted); margin: 0; }
+.studio-copy .ticks { margin-top: 18px; font-size: .94rem; }
+.studio-copy .ticks li { padding-left: 1.6em; text-indent: -1.6em; }
+.studio-shot { margin: 0; }
+.studio-shot .window { cursor: zoom-in; }
+.studio-shot img { width: 100%; height: auto; }
+.studio-import { margin-top: 64px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.studio-import h3 { font-size: 1.1rem; margin: 0 0 8px; }
+.studio-import p { margin: 0; color: var(--muted); }
+
 /* Responsive */
 @media (max-width: 1080px) {
   .demo { grid-template-columns: 1fr 1fr; }
@@ -347,6 +362,8 @@ details p { margin: 0 0 18px; color: var(--muted); }
   .topbar-actions { margin-left: auto; }
   .hero { padding-top: 48px; }
   .hero-grid, .preview-grid, .player, .tour, .rollout, .builder { grid-template-columns: 1fr; }
+  .studio-row { grid-template-columns: 1fr; gap: 24px; }
+  .studio-row.flip .studio-copy { order: 0; }
   .tour-nav { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .tour-nav button { flex: none; }
   .tour-nav button small { display: none; }
