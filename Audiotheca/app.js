@@ -568,10 +568,12 @@
     const lib = $("#fLib").value.trim() || "/mnt/user/audio";
     const data = $("#fData").value.trim() || "/mnt/user/appdata/audiotheca";
     const port = ($("#fPort").value.match(/\d+/) || ["4210"])[0];
+    const https = ($("#fHttps").value.match(/\d+/) || ["4211"])[0];
+    const host = $("#fHost").value.trim().replace(/[^\w.,:-]/g, "");
     const mode = $("#fRw").checked ? "rw" : "ro";
     $("#dockerCmd").textContent = [
       "docker run -d --name audiotheca \\",
-      `  -p ${port}:80 \\`,
+      `  -p ${https}:443 -p ${port}:80 \\`,
       `  -v ${shq(data)}:/data \\`,
       `  -v ${shq(lib)}:/library:${mode} \\`,
       `  -e AUDIOTHECA_API_TOKEN=${secrets.token} \\`,
@@ -580,13 +582,14 @@
       "  -e AUDIOTHECA_LIBRARY_ROOT=/library \\",
       "  -e AUDIOTHECA_LIBRARY_ROOTS=/library \\",
       "  -e AUDIOTHECA_DISABLE_TOKEN_BOOTSTRAP=1 \\",
+      ...(host ? [`  -e AUDIOTHECA_TLS_HOSTNAMES=${host} \\`] : []),
       "  --restart unless-stopped \\",
       "  ghcr.io/cephyrixzyth/audiotheca:latest",
       "",
-      `# then open http://<server-ip>:${port}/`,
+      `# then open https://${host.split(",")[0] || "<server-ip>"}:${https}/ and accept the certificate once`,
     ].join("\n");
   }
-  ["#fLib", "#fData", "#fPort", "#fRw"].forEach((s) => $(s).addEventListener("input", buildDocker));
+  ["#fLib", "#fData", "#fHttps", "#fPort", "#fHost", "#fRw"].forEach((s) => $(s).addEventListener("input", buildDocker));
   $("#regen").addEventListener("click", () => { secrets = { token: hex(), proxy: hex() }; buildDocker(); });
   buildDocker();
   $$(".copy").forEach((b) => b.addEventListener("click", async () => {

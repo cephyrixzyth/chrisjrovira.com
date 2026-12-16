@@ -45,7 +45,7 @@ window.PORTFOLIO_CONTENT = {
       category: "building",
       eyebrow: "PERSONAL PROJECT · AUDIOTHECA",
       title: "Order for a sprawling audio library.",
-      description: "Audiotheca scans large plugin, sample and installer libraries, identifies vendors, finds true duplicates and plans a cleaner layout, with a dry run before anything moves. Its showcase site lets you try a scan in the browser.",
+      description: "Audiotheca scans large plugin, sample and installer libraries, identifies vendors, finds true duplicates and plans a cleaner layout, with a dry run before anything moves. It also has a built-in studio: a DAW with plugin hosting, DJ decks and walkable 3D rooms. Its showcase site lets you try a scan in the browser.",
       tags: ["Python + React", "Self-hosted", "Interactive web"],
       href: "Audiotheca/",
       linkLabel: "Explore Audiotheca",
