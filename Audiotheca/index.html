@@ -50,7 +50,7 @@
       <canvas id="heroWave" class="hero-wave" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> v1.3.1 · Engine 11 · now in Unraid Community Apps</p>
+          <p class="eyebrow"><span class="dot"></span> v1.4.1 · Engine 11 · plugin hosting and an HTTPS web UI</p>
           <h1>Bring order to a sprawling audio library.</h1>
           <p class="lede">Audiotheca walks your VST, sample and installer folders, works out who made what, peeks inside archives without extracting them, finds true duplicates and plans a clean vendor layout. You see every move before anything touches a disk.</p>
           <div class="cta-row">
@@ -151,7 +151,7 @@
           <article class="feature">
             <span class="feature-ico" aria-hidden="true">⧉</span>
             <h3>Strict duplicate matching</h3>
-            <p>Not naive name matching. Groups by product identity and hash, tells version upgrades apart from true copies, and lets you pick the keeper.</p>
+            <p>Not naive name matching. Groups by product identity and hash, tells version upgrades apart from true copies, finds re-encoded, trimmed and padded copies of the same audio by acoustic fingerprint, and lets you pick the keeper.</p>
           </article>
           <article class="feature">
             <span class="feature-ico" aria-hidden="true">⇢</span>
@@ -298,6 +298,7 @@
                 <li>Loop recording with take lanes and swipe comping</li>
                 <li>30 modeled instruments plus a synth, drum kit, sampler and granular voice</li>
                 <li>Fourteen built-in effects, sends, busses and touch, latch and write automation</li>
+                <li>VST3, CLAP, LV2 and Audio Unit plugins in the desktop app, run in a separate process so a crash cannot take Studio down</li>
                 <li>Tempo and meter changes, video sync and a rebindable keyboard</li>
                 <li>WAV or FLAC mixes and stems with LUFS and true-peak reports</li>
               </ul>
@@ -357,6 +358,7 @@
         <div class="studio-import">
           <h3>Bring projects from other DAWs</h3>
           <p>Open DAWproject, AAF, REAPER, Ardour, Audition, OpenTimelineIO and MIDI files in full, and OMF, Ableton Live, LMMS, Studio One and EDL in part. Pro Tools, Cubase, FL Studio and Logic projects bring their audio across. Every import ends with a report of what came across and what was left out, and Studio saves portable <code>.audiotheca</code> project files with the audio inside.</p>
+          <p>Working in another DAW? The Audiotheca VST3/AU sidecar searches the library from inside your session, previews hits through the track and drags them onto the timeline, sorted by how close they are to the song's tempo. It connects to a local install or to your NAS.</p>
         </div>
       </div>
     </section>
@@ -394,9 +396,10 @@
               <li><b>Open the Apps tab</b> on your Unraid server and search for <code>Audiotheca</code>.</li>
               <li><b>Map Library</b> to the share you want to scan, for example <code>/mnt/user/audio</code>. It mounts read-only at <code>/library</code> by default.</li>
               <li><b>Set API token and Proxy secret</b> to two different long random strings. Use the generator in the Docker tab, or <code>openssl rand -hex 32</code>.</li>
-              <li><b>Open the WebUI</b> on port 4210 and start with a dry scan.</li>
+              <li><b>Put your server IP or hostname in TLS hostnames</b>, for example <code>192.168.1.10,tower.local</code>, so the self-signed certificate matches.</li>
+              <li><b>Open the WebUI</b> over HTTPS on port 4211, accept the certificate once, and start with a dry scan. Plain HTTP on port 4210 redirects there.</li>
             </ol>
-            <p class="muted">Template source: <a href="https://github.com/cephyrixzyth/unraid-templates/tree/main/audiotheca" rel="noopener">cephyrixzyth/unraid-templates</a>. Keep appdata on cache or SSD storage.</p>
+            <p class="muted">Template source: <a href="https://github.com/cephyrixzyth/unraid-templates/tree/main/audiotheca" rel="noopener">cephyrixzyth/unraid-templates</a>. Keep appdata on cache or SSD storage. Studio recording, MIDI, audio-output choice, VR and the DJ key lock need the HTTPS address. Behind a reverse proxy such as Nginx Proxy Manager, forward your domain to port 4210 with websockets on and let the proxy hold the certificate.</p>
           </div>
 
           <div class="pane" data-pane="docker" hidden>
@@ -404,7 +407,9 @@
               <div class="builder-fields">
                 <label>Library path on host<input id="fLib" value="/mnt/user/audio" spellcheck="false"></label>
                 <label>Appdata path on host<input id="fData" value="/mnt/user/appdata/audiotheca" spellcheck="false"></label>
-                <label>Web UI port<input id="fPort" value="4210" inputmode="numeric"></label>
+                <label>Web UI port (HTTPS)<input id="fHttps" value="4211" inputmode="numeric"></label>
+                <label>Web UI port (HTTP)<input id="fPort" value="4210" inputmode="numeric"></label>
+                <label>Server IP or hostname<input id="fHost" value="192.168.1.10" spellcheck="false"></label>
                 <label class="check"><input type="checkbox" id="fRw"> Allow live moves (mount library read/write)</label>
                 <button class="btn btn-ghost btn-sm" id="regen">Generate new secrets</button>
               </div>
@@ -413,16 +418,16 @@
                 <pre><code id="dockerCmd"></code></pre>
               </div>
             </div>
-            <p class="muted small">Secrets are generated in your browser with <code>crypto.getRandomValues</code> and never leave this page. Image: <code>ghcr.io/cephyrixzyth/audiotheca</code> (all-in-one API and web UI).</p>
+            <p class="muted small">Secrets are generated in your browser with <code>crypto.getRandomValues</code> and never leave this page. Image: <code>ghcr.io/cephyrixzyth/audiotheca</code> (all-in-one API and web UI). A self-signed certificate for the server name is created in appdata on first start; your browser asks you to accept it once.</p>
           </div>
 
           <div class="pane" data-pane="windows" hidden>
             <ol class="steps">
-              <li><b>Download</b> <code>Audiotheca-Portable-1.3.1-win64.zip</code> from the <a href="https://github.com/cephyrixzyth/Audiotheca/releases/latest" rel="noopener">latest release</a>.</li>
+              <li><b>Download</b> <code>Audiotheca-Portable-1.4.1-win64.zip</code> from the <a href="https://github.com/cephyrixzyth/Audiotheca/releases/latest" rel="noopener">latest release</a>.</li>
               <li><b>Extract</b> it anywhere and run <code>Run Audiotheca.bat</code>.</li>
               <li><b>Install 7-Zip</b> if you want archive peek on <code>.rar</code>, <code>.7z</code> and <code>.iso</code>.</li>
             </ol>
-            <p class="muted">Desktop builds use Tauri. Check the release page for an asset that matches your system.</p>
+            <p class="muted">The release page also has a Windows installer, macOS disk images for Apple silicon and Intel, and Linux AppImage, .deb and .rpm packages. The desktop app adds VST3, CLAP, LV2 and Audio Unit plugin hosting to Studio.</p>
           </div>
 
           <div class="pane" data-pane="source" hidden>
@@ -498,7 +503,7 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
         </details>
         <details>
           <summary>Can Studio load my VST or AU plugins?</summary>
-          <p>Not yet. Studio runs on Web Audio so it works the same in a browser, on a NAS and in the desktop app, and browsers cannot load native plugins. It ships its own instruments and effects instead, and projects imported from other DAWs bring their audio, levels and arrangement across without the plugins.</p>
+          <p>In the desktop app, yes: VST3, CLAP and LV2 on every platform, and Audio Units on macOS. Run audio clips or whole tracks through effect chains, or play MIDI clips through an instrument onto a new audio track. Plugins open in their own windows, their settings are saved with the project, and the rendered audio is kept so the project still plays where the plugins are not installed. In a browser or on a NAS, Studio uses its own instruments and effects, since browsers cannot load native plugins.</p>
         </details>
         <details>
           <summary>Does Studio work in a VR headset?</summary>
@@ -533,7 +538,7 @@ $env:AUDIOTHECA_LIBRARY_ROOT = "D:\YourLibrary\_software\_audio"
         <a href="https://github.com/cephyrixzyth/Audiotheca/blob/main/docs/CHANGELOG.md" rel="noopener">Changelog</a>
         <a href="https://github.com/cephyrixzyth/Audiotheca/issues" rel="noopener">Issues</a>
       </nav>
-      <p class="muted small">Engine 11.0.0 · Web UI 1.3.1</p>
+      <p class="muted small">Engine 11.0.0 · Web UI 1.4.1</p>
     </div>
   </footer>
 
