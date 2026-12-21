@@ -366,7 +366,7 @@
       ["dropzone-overlay", "DropZone", "The result of dropping a folder and an archive into the library."] ] },
     { id: "studio", name: "Studio", sub: "DAW, DJ decks and 3D rooms", shots: [
       ["studio-workstation", "Workstation", "Arrange audio and MIDI tracks, busses and instruments on the timeline, then mix and bounce back into the library."],
-      ["studio-dj", "DJ mode", "Two decks with beat grids, key detection and hot cues, around a club mixer with EQ, kills, filter and echo."],
+      ["studio-dj", "DJ mode", "Up to eight decks with beat grids, key detection and hot cues, around a club mixer with EQ, kills, filter and echo."],
       ["studio-room", "Room", "Walk a venue around your mix on desktop or in a WebXR headset, with consoles, effects and a playable instrument."],
       ["studio-venues", "Venues", "Six venues with their own lighting: control room, live-band stage, outdoor festival, club, rehearsal room and broadcast theater."] ] },
     { id: "system", name: "System", sub: "Security and environment", shots: [
